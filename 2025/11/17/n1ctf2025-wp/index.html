@@ -26,13 +26,13 @@
 <meta property="og:site_name" content="onehang&#39;s blogs">
 <meta property="og:description" content="前言n1的题目真难，又刷新了对自己的定位，最简单的一题考的js，但是对js不是很熟悉 eezzjs这题有两个点  首先是登录，因为没有注册功能，只有一个admin用户，所以只能想办法得到一个合法的token来进行登录 登录成功之后可以进行文件上传，但要求不能包含字符串’js’  不难注意到 12345678910111213function serveIndex(req, res) &#123;">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://onehang01.github.io/2025/11/17/n1ctf2025-wp//2025/11/17/n1ctf2025-wp/image-20251117183312766.png">
+<meta property="og:image" content="https://onehang01.github.io/2025/11/17/n1ctf2025-wp/image-20251117183312766.png">
 <meta property="article:published_time" content="2025-11-17T01:58:42.000Z">
 <meta property="article:modified_time" content="2026-08-21T13:28:34.448Z">
 <meta property="article:author" content="onehang">
 <meta property="article:tag" content="-wp -复现">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://onehang01.github.io/2025/11/17/n1ctf2025-wp//2025/11/17/n1ctf2025-wp/image-20251117183312766.png">
+<meta name="twitter:image" content="https://onehang01.github.io/2025/11/17/n1ctf2025-wp/image-20251117183312766.png">
   
   
   
@@ -278,8 +278,8 @@
             
               <div class="markdown-body">
                 
-                <h1 id="前言"><a href="/2025/11/17/n1ctf2025-wp/#前言" class="headerlink" title="前言"></a>前言</h1><p>n1的题目真难，又刷新了对自己的定位，最简单的一题考的js，但是对js不是很熟悉</p>
-<h1 id="eezzjs"><a href="/2025/11/17/n1ctf2025-wp/#eezzjs" class="headerlink" title="eezzjs"></a>eezzjs</h1><p>这题有两个点</p>
+                <h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>n1的题目真难，又刷新了对自己的定位，最简单的一题考的js，但是对js不是很熟悉</p>
+<h1 id="eezzjs"><a href="#eezzjs" class="headerlink" title="eezzjs"></a>eezzjs</h1><p>这题有两个点</p>
 <ul>
 <li>首先是登录，因为没有注册功能，只有一个admin用户，所以只能想办法得到一个合法的token来进行登录</li>
 <li>登录成功之后可以进行文件上传，但要求不能包含字符串’js’</li>
@@ -294,7 +294,7 @@
 <p>签名的时候用的密钥是随机数，我们没办法获得，所以一直想不到如何伪造这个token</p>
 <p>赛后看wp发现，如果debug一下，执行npm install 就会发现使用的sha.js版本是有cve的</p>
 <p>[<a target="_blank" rel="noopener" href="https://github.com/advisories/GHSA-95m3-7q98-8xr5">CVE-2025-9288</a>]</p>
-<p><img src="/2025/11/17/n1ctf2025-wp//2025/11/17/n1ctf2025-wp/image-20251117183312766.png" srcset="/img/loading.gif" lazyload alt="image-20251117183312766"></p>
+<p><img src="/2025/11/17/n1ctf2025-wp/image-20251117183312766.png" srcset="/img/loading.gif" lazyload alt="image-20251117183312766"></p>
 <p>一个简单的payload就可以很直观的理解这个漏洞</p>
 <figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs stylus">&gt; <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;sha.js&#x27;</span>)(<span class="hljs-string">&#x27;sha256&#x27;</span>)<span class="hljs-selector-class">.update</span>(<span class="hljs-string">&#x27;foo&#x27;</span>)<span class="hljs-selector-class">.digest</span>(<span class="hljs-string">&#x27;hex&#x27;</span>)<br><span class="hljs-string">&#x27;2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae&#x27;</span><br>&gt; <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;sha.js&#x27;</span>)(<span class="hljs-string">&#x27;sha256&#x27;</span>)<span class="hljs-selector-class">.update</span>(<span class="hljs-string">&#x27;fooabc&#x27;</span>)<span class="hljs-selector-class">.update</span>(&#123;length:-<span class="hljs-number">3</span>&#125;)<span class="hljs-selector-class">.digest</span>(<span class="hljs-string">&#x27;hex&#x27;</span>)<br><span class="hljs-string">&#x27;2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae&#x27;</span><br></code></pre></td></tr></table></figure>
 
